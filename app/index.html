@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mein VTuber</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:transparent;font:15px/1.4 "Segoe UI",system-ui,sans-serif;color:#f3eefb}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+#panel{position:fixed;top:12px;left:12px;width:290px;max-height:calc(100% - 24px);overflow:auto;background:#1c1530;border-radius:14px;padding:16px;box-shadow:0 8px 30px #0006;scrollbar-width:thin;scrollbar-color:#5b4a92 transparent}
+.hide #panel{display:none}
+h1{font-size:19px;margin:0 0 2px}h2{font-size:14px;margin:18px 0 8px;color:#f59bc0}
+p{margin:0 0 8px;color:#bdb2d6;font-size:13px}
+button,select,input[type=file]::file-selector-button{font:inherit;color:inherit;background:#35295a;border:0;border-radius:9px;padding:9px 12px;cursor:pointer}
+button:hover{background:#45367a}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #7db4ff;outline-offset:2px}
+button.on{background:#e0609a;color:#fff}
+.big{width:100%;margin-bottom:8px;text-align:left}
+.row{display:flex;flex-wrap:wrap;gap:6px}.row button{flex:1 0 auto;font-size:14px;padding:8px 10px}
+select{width:100%;margin-bottom:8px}
+label{display:grid;grid-template-columns:104px 1fr;align-items:center;gap:8px;margin:7px 0;font-size:14px}
+input[type=range]{width:100%;accent-color:#f27fb2}
+#vu{height:8px;border-radius:4px;background:#35295a;overflow:hidden;margin:4px 0 10px}#vu i{display:block;height:100%;width:0;background:#7db4ff}
+#msg{color:#ffd1e4;min-height:0}
+kbd{background:#35295a;border-radius:4px;padding:1px 6px;font:inherit;font-size:13px}
+input[type=file]{width:100%;font-size:13px;margin-bottom:8px}
+video{display:none}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<video id="cam" playsinline muted></video>
+<div id="panel">
+  <h1>Mein VTuber</h1>
+  <p>Taste <kbd>H</kbd> blendet dieses Menü aus und wieder ein.</p>
+  <p id="msg" role="status"></p>
+
+  <button class="big" id="mic">Mikrofon starten</button>
+  <select id="micsel" aria-label="Mikrofon auswählen" hidden></select>
+  <div id="vu"><i></i></div>
+  <label>Empfindlich <input type="range" id="sens" min="0" max="100" value="55"></label>
+  <button class="big" id="camb">Webcam-Tracking starten</button>
+  <div class="row"><button id="calib">Geradeaus setzen</button><button id="mouse">Maus folgen</button></div>
+
+  <div id="prog" hidden>
+    <h2>OBS</h2>
+    <button class="big" id="obscopy">OBS-Adresse kopieren</button>
+    <label style="grid-template-columns:20px 1fr"><input type="checkbox" id="glob"> Tasten auch im Spiel: Strg+Umschalt+F1 bis F9</label>
+  </div>
+
+  <h2>Ausdruck</h2>
+  <div class="row" id="expr"></div>
+  <div class="row" style="margin-top:6px"><button id="wave">Winken (W)</button><button id="ears">Ohren zucken (E)</button></div>
+
+  <h2>Bild</h2>
+  <div class="row" id="bgs"></div>
+  <label>Größe <input type="range" id="zoom" min="60" max="420" value="100"></label>
+  <label>Seitlich <input type="range" id="posx" min="-60" max="60" value="0"></label>
+  <label>Höhe <input type="range" id="posy" min="-20" max="220" value="0"></label>
+  <div class="row"><button data-frame="full">Ganze Figur</button><button data-frame="bust">Oberkörper</button><button data-frame="face">Gesicht</button></div>
+  <label>Bewegung <input type="range" id="move" min="0" max="160" value="100"></label>
+
+  <h2>Video ohne OBS</h2>
+  <p>Fertige Sprachaufnahme wählen, dann wird daraus ein Avatar-Video.</p>
+  <input type="file" id="file" accept="audio/*,video/*" aria-label="Sprachaufnahme wählen">
+  <button class="big" id="rec">Aufnahme starten</button>
+</div>
+<script src="figur.js"></script>
+<script src="rig.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

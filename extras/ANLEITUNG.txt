@@ -1,0 +1,35 @@
+MEIN VTUBER - KURZANLEITUNG
+
+1. INSTALLIEREN
+   Mein-VTuber-Setup.exe doppelklicken. Das Programm hat keine gekaufte
+   Signatur, darum warnt Windows eventuell: "Weitere Informationen",
+   dann "Trotzdem ausfuehren".
+
+2. STARTEN
+   "Mikrofon starten" klicken und reden, der Mund bewegt sich mit.
+   Wenn du Kopf und Augen selbst steuern willst: "Webcam-Tracking starten",
+   gerade schauen, "Geradeaus setzen". Das Webcam-Bild bleibt auf deinem PC.
+
+3. IN OBS EINFUEGEN (durchsichtig, ohne Greenscreen)
+   Im Programm "OBS-Adresse kopieren" klicken.
+   In OBS: Quellen, +, Browser. Bei URL einfuegen, Breite 1080, Hoehe 1080.
+   Das Programm muss beim Streamen offen bleiben.
+
+4. TASTEN
+   1 Neutral   2 Froh   3 Staunen   4 Sauer   5 Traurig   6 Zwinkern   7 Verlegen
+   W Winken    E Ohren  H Menue aus/ein
+   Im Spiel (Haekchen im Menue setzen): Strg+Umschalt+F1 bis F7,
+   F8 Winken, F9 Ohren
+
+5. VIDEO OHNE OBS
+   Unter "Video ohne OBS" eine Sprachaufnahme waehlen und "Aufnahme starten".
+   Es entsteht ein WebM-Video mit Ton, das du auf YouTube hochladen kannst.
+
+IM ORDNER "PNG-Tuber": 24 durchsichtige Bilder (6 Ausdruecke, Mund auf/zu,
+Augen auf/zu), zum Beispiel fuer Veadotube Mini.
+"figur-ebenen.psd": die Ebenen einzeln, falls jemand daraus in Live2D Cubism
+ein Modell fuer VTube Studio bauen soll. Ein fertiges Live2D-Modell ist es nicht.
+ORDNER "Browser-Version": index.html in Chrome oeffnen, falls das Programm
+nicht startet. Mit Greenscreen statt OBS-Adresse.
+
+Gesichtserkennung: MediaPipe von Google (Apache-Lizenz 2.0). Programm: Electron (MIT).
