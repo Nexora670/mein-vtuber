@@ -81,10 +81,11 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: windows
-      - name: Release anlegen
+      - name: Release anlegen oder Dateien anhängen
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           TAG: ${{ github.ref_name }}
         run: |
-          gh release create "$TAG" bauen/Mein-VTuber-Setup.exe Mein-VTuber-Extras.zip --verify-tag --title "Mein VTuber $TAG" --notes "Lade **Mein-VTuber-Setup.exe** herunter und öffne sie. Windows warnt eventuell, weil das Programm nicht signiert ist: „Weitere Informationen“, dann „Trotzdem ausführen“. In den Extras sind PNG-Tuber-Bilder, die PSD-Ebenen und eine Browser-Version."
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --verify-tag --title "Mein VTuber $TAG" --notes "Lade **Mein-VTuber-Setup.exe** herunter und öffne sie. Windows warnt eventuell, weil das Programm nicht signiert ist: „Weitere Informationen“, dann „Trotzdem ausführen“. In den Extras sind PNG-Tuber-Bilder, die PSD-Ebenen und eine Browser-Version."
+          gh release upload "$TAG" bauen/Mein-VTuber-Setup.exe Mein-VTuber-Extras.zip --clobber
